@@ -1,4 +1,7 @@
 SHELL := /bin/bash
+# Default target
+.DEFAULT_GOAL := help
+
 .PHONY: new-contest add-problem run-problem validate fmt clean help
 
 # Create a new contest by copying templates and adjusting dune-project
