@@ -16,7 +16,10 @@ end
 open Int64
 
 let solve_one_case () =
-  let a, b = (FastIO.read_int64 (), FastIO.read_int64 ()) in
+  (* Sequence the reads with let ... in: OCaml evaluates tuple components
+     right to left, so (read (), read ()) would read b before a. *)
+  let a = FastIO.read_int64 () in
+  let b = FastIO.read_int64 () in
   let two = 2L in
   let a_even = rem a two = 0L in
   let b_even = rem b two = 0L in

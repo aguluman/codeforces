@@ -1,3 +1,8 @@
+; `modules main` keeps an optional check.ml (a sample checker, run by
+; `make validate`) out of the submitted executable.
+; -w -32 lets the template's unused reader helpers compile in dev profile.
 (executable
  (name main)
- (libraries str))
+ (modules main)
+ (libraries str)
+ (flags (:standard -w -32)))
